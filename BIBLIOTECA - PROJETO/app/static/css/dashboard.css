@@ -494,3 +494,28 @@ html[data-theme="dark"] .sidebar-group-links .nav-item.active{background:#263d2e
 /* O menu lateral foi movido para a gaveta global do cabeçalho */
 .dashboard-layout{grid-template-columns:minmax(0,1fr)}
 .dashboard-sidebar{display:none}
+
+
+/* Reserva a coluna do menu global na Dashboard, sem sobrepor o conteúdo */
+@media (min-width: 761px) {
+  .dashboard-nav-pinned ~ .page-shell {
+    width: min(1120px, calc(100% - 360px));
+    max-width: 1120px;
+    margin: 24px 40px 52px 320px;
+  }
+
+  .dashboard-nav-pinned ~ .site-footer {
+    margin-left: 290px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-nav-pinned ~ .page-shell {
+    width: 92%;
+    margin: 16px auto 40px;
+  }
+
+  .dashboard-nav-pinned ~ .site-footer {
+    margin-left: 0;
+  }
+}

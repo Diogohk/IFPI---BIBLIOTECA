@@ -18,6 +18,8 @@ emprestimos_bp = Blueprint("emprestimos", __name__, url_prefix="/emprestimos")
 def listar():
     hoje = date.today()
     periodo = request.args.get("periodo", "30")
+    if periodo not in {"7", "30", "90", "todos"}:
+        periodo = "30"
     dias = {"7": 7, "30": 30, "90": 90, "todos": None}.get(periodo, 30)
     inicio = hoje - timedelta(days=dias) if dias else None
     ativos = (db.session.query(Emprestimo, Aluno, Exemplar, Livro, Funcionario)
@@ -61,14 +63,14 @@ def listar():
 @login_obrigatorio
 def novo():
     alunos = Aluno.query.order_by(Aluno.nome.asc()).all()
-    exemplares = Exemplar.query.join(Livro).filter_by(status="disponivel").order_by(Livro.titulo.asc()).all()
+    exemplares = Exemplar.query.join(Livro).filter(Exemplar.status == "disponivel").order_by(Livro.titulo.asc()).all()
     prazo = max(1, int(current_app.config.get("PRAZO_EMPRESTIMO_DIAS", 14)))
     hoje, sugerida = date.today(), date.today() + timedelta(days=prazo)
     if request.method == "POST":
         matricula = request.form.get("aluno_matricula", "").strip()
         idexemplar = request.form.get("exemplar_id", type=int)
         aluno = db.session.get(Aluno, matricula) if matricula else None
-        exemplar = db.session.get(Exemplar, idexemplar) if idexemplar else None
+        exemplar = (Exemplar.query.filter_by(idexemplar=idexemplar).with_for_update().first() if idexemplar else None)
         try:
             prevista = date.fromisoformat(request.form.get("dataprevista", ""))
         except ValueError:

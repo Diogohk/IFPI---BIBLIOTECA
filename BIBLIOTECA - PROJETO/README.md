@@ -5,9 +5,9 @@
 
 ## Sobre o projeto
 
-O Biblioteca IFPI é um sistema web desenvolvido para apoiar as atividades do Setor de Biblioteca do IFPI — Campus Paulistana. A aplicação é direcionada aos funcionários da biblioteca e oferece cadastro e consulta de livros em formato de catálogo, cadastro, consulta e edição de alunos, além de pesquisa de metadados bibliográficos pela API Google Books.
+O Biblioteca IFPI é um sistema web desenvolvido para apoiar as atividades do Setor de Biblioteca do IFPI — Campus Paulistana. A aplicação é direcionada aos funcionários da biblioteca e oferece cadastro e consulta de livros em formato de catálogo, cadastro e consulta de alunos e exemplares, pesquisa de metadados bibliográficos pela API Google Books e um módulo de circulação para registrar empréstimos e devoluções.
 
-O projeto está em desenvolvimento. Funcionalidades que ainda não estejam integradas e testadas — como cadastro de exemplares, empréstimos, devoluções, movimentações e estatísticas — não devem ser consideradas disponíveis.
+O projeto está em desenvolvimento. O módulo de empréstimos e devoluções foi adicionado na branch `feature/emprestimos-devolucoes`, com histórico, controle de atrasos e indicadores por funcionário. Antes de considerar a funcionalidade pronta para uso institucional, é necessário executar os testes de integração com o MySQL e validar as regras de prazo com a equipe da biblioteca.
 
 ## Tecnologias
 
@@ -81,7 +81,7 @@ pip install -r requirements.txt
 1. Inicie o serviço MySQL. Se estiver usando XAMPP, abra o painel do XAMPP e inicie o MySQL.
 2. Na pasta principal do projeto, localize o arquivo `.env.example`.
 3. Crie uma cópia desse arquivo com o nome `.env`.
-4. Preencha no `.env` os dados de conexão com o MySQL. As variáveis utilizadas são `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_NAME`.
+4. Preencha no `.env` os dados de conexão com o MySQL. As variáveis utilizadas são `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_NAME`. O prazo sugerido para novos empréstimos é configurado por `PRAZO_EMPRESTIMO_DIAS` (padrão: 14 dias); confirme o prazo oficial com a biblioteca antes de utilizar o sistema.
 5. Defina também uma `SECRET_KEY` privada e aleatória. Não utilize a chave de exemplo em produção.
 6. Crie uma chave no Google Cloud com a **Books API** habilitada e coloque-a na variável `GOOGLE_BOOKS_API_KEY` do arquivo `.env`.
 7. Nunca publique o arquivo `.env`, senhas ou outras credenciais no GitHub.
@@ -90,7 +90,7 @@ A consulta ao Google Books é feita pelo back-end Flask, que lê `GOOGLE_BOOKS_A
 
 O projeto utiliza SQLAlchemy. Na inicialização, a aplicação chama `db.create_all()` para criar tabelas ausentes e executa as migrações automáticas definidas em `app/migrations.py`. O `db.create_all()` isoladamente **não altera a estrutura de tabelas já existentes**; por isso, alterações de esquema precisam de migrações explícitas.
 
-As alterações de estrutura necessárias são centralizadas em `app/migrations.py` e executadas automaticamente durante a inicialização. A rotina verifica a existência de tabelas, colunas e índices antes de criá-los. Ela contempla ISBN dos livros, código dos exemplares, endereço das capas, foto de perfil e permissão administrativa dos funcionários.
+As alterações de estrutura necessárias são centralizadas em `app/migrations.py` e executadas automaticamente durante a inicialização. A rotina verifica a existência de tabelas, colunas e índices antes de criá-los. Ela contempla ISBN dos livros, código dos exemplares, endereço das capas, foto de perfil e permissão administrativa dos funcionários. As tabelas de empréstimos e devoluções são criadas a partir dos modelos SQLAlchemy quando ainda não existem.
 
 Em bancos antigos, códigos de exemplares ainda vazios recebem identificadores no formato `EX-<idexemplar>`. Se já houver ISBNs duplicados ou códigos duplicados, a inicialização informa o conflito em vez de aplicar uma restrição única que possa comprometer os dados. Faça backup do banco antes de atualizar a aplicação.
 
@@ -195,7 +195,7 @@ Se houver dúvidas sobre a estrutura da tabela de funcionários ou se o banco j�
 
 ## Situação do desenvolvimento
 
-O projeto está em desenvolvimento. Consulte a aplicação e a documentação atualizadas para identificar quais funcionalidades estão implementadas e testadas.
+O projeto está em desenvolvimento. O módulo de empréstimos/devoluções e seus indicadores foi implementado nesta branch, mas permanece pendente de testes com dados de homologação e validação das regras operacionais pelos funcionários da biblioteca.
 
 ## Equipe
 

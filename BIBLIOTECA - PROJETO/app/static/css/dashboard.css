@@ -513,3 +513,58 @@ html[data-theme="dark"] .sidebar-note{border-color:#304438;color:#a3b4a8}
   .dashboard-layout{grid-template-columns:1fr;gap:16px}
   .dashboard-sidebar{min-height:0;position:static}
 }
+
+
+/* Refinamento visual: ícones coerentes e animações deslizantes */
+.sidebar-mark svg,.nav-icon svg,.sidebar-group-icon svg,.theme-toggle-icon svg{
+  display:block;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.sidebar-group-icon svg{width:19px;height:19px}
+.nav-icon svg{width:19px;height:19px}
+.theme-toggle-icon svg{width:18px;height:18px}
+.sidebar-nav>.nav-item,.sidebar-group-toggle,.sidebar-group-links .nav-item,
+.sidebar-account,.theme-toggle{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,
+    transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .2s ease;
+}
+.sidebar-nav>.nav-item:hover,.sidebar-group-toggle:hover,
+.sidebar-group-links .nav-item:hover{transform:translateX(4px)}
+.sidebar-account:hover{transform:translateY(-2px)}
+.sidebar-group-links{animation:submenu-slide-in .24s ease both}
+.sidebar-group[open]>.sidebar-group-toggle .sidebar-chevron{transition:transform .24s cubic-bezier(.2,.75,.25,1)}
+.dashboard-sidebar{animation:sidebar-slide-in .52s cubic-bezier(.2,.75,.25,1) both}
+.welcome{animation:content-slide-up .58s .06s cubic-bezier(.2,.75,.25,1) both}
+.overview-card{animation:content-slide-up .48s cubic-bezier(.2,.75,.25,1) both}
+.overview-card:nth-child(2){animation-delay:.08s}
+.overview-card:nth-child(3){animation-delay:.16s}
+.overview-card:nth-child(4){animation-delay:.24s}
+.section-block{animation:content-slide-up .55s .16s cubic-bezier(.2,.75,.25,1) both}
+.action-card{animation:content-slide-up .5s cubic-bezier(.2,.75,.25,1) both}
+.action-card:nth-child(2){animation-delay:.08s}
+.action-card:nth-child(3){animation-delay:.16s}
+.dashboard-table-card{animation:content-slide-up .55s .12s cubic-bezier(.2,.75,.25,1) both}
+.dashboard-table-card:nth-child(2){animation-delay:.2s}
+.dashboard-table-card:nth-child(3){animation-delay:.28s}
+.overview-icon,.card-icon{transition:transform .25s cubic-bezier(.2,.75,.25,1),background-color .2s ease}
+.overview-card:hover .overview-icon,.action-card:hover .card-icon{transform:translateY(-3px) rotate(-4deg)}
+@keyframes sidebar-slide-in{
+  from{opacity:0;transform:translateX(-18px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes content-slide-up{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes submenu-slide-in{
+  from{opacity:0;transform:translateY(-5px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .dashboard-sidebar,.welcome,.overview-card,.section-block,.action-card,
+  .dashboard-table-card,.sidebar-group-links{animation:none!important}
+  .sidebar-nav>.nav-item,.sidebar-group-toggle,.sidebar-group-links .nav-item,
+  .sidebar-account,.theme-toggle,.overview-icon,.card-icon,.sidebar-chevron{
+    transition:none!important;transform:none!important
+  }
+}

@@ -45,4 +45,28 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!window.confirm(form.dataset.confirmReset)) event.preventDefault();
     });
   });
+
+  // Menu lateral: fecha ao sair com o ponteiro e restaura o conteúdo.
+  const navDrawer = document.querySelector(".global-nav-drawer");
+  if (navDrawer && !navDrawer.classList.contains("dashboard-nav-pinned")) {
+    const closeNav = () => {
+      navDrawer.removeAttribute("open");
+      navDrawer.classList.remove("nav-focus-open");
+      document.body.classList.remove("nav-drawer-open");
+    };
+    navDrawer.addEventListener("pointerenter", () => {
+      document.body.classList.add("nav-drawer-open");
+    });
+    navDrawer.addEventListener("pointerleave", closeNav);
+    navDrawer.addEventListener("focusin", () => {
+      navDrawer.classList.add("nav-focus-open");
+      document.body.classList.add("nav-drawer-open");
+    });
+    navDrawer.addEventListener("focusout", (event) => {
+      if (!navDrawer.contains(event.relatedTarget)) {
+        navDrawer.classList.remove("nav-focus-open");
+        document.body.classList.remove("nav-drawer-open");
+      }
+    });
+  }
 });

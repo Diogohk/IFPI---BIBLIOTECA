@@ -82,6 +82,11 @@ def novo():
             flash("Selecione um aluno e um exemplar válido.", "error")
         elif exemplar.status != "disponivel":
             flash("Este exemplar não está disponível para empréstimo.", "error")
+        elif (db.session.query(Emprestimo.idemprestimo)
+              .outerjoin(Devolucao, Devolucao.idemprestimo == Emprestimo.idemprestimo)
+              .filter(Emprestimo.exemplar_idexemplar == exemplar.idexemplar,
+                      Devolucao.iddevolucao.is_(None)).first()):
+            flash("Este exemplar já possui um empréstimo em aberto.", "error")
         elif not prevista or prevista <= hoje:
             flash("A data prevista deve ser posterior a hoje.", "error")
         else:
@@ -104,10 +109,11 @@ def novo():
 @login_obrigatorio
 def devolver(idemprestimo):
     emprestimo = db.get_or_404(Emprestimo, idemprestimo)
+    exemplar = (Exemplar.query.filter_by(idexemplar=emprestimo.exemplar_idexemplar)
+                .with_for_update().first())
     if Devolucao.query.filter_by(idemprestimo=idemprestimo).first():
         flash("Este empréstimo já foi devolvido.", "error")
         return redirect(url_for("emprestimos.listar"))
-    exemplar = db.session.get(Exemplar, emprestimo.exemplar_idexemplar)
     if not exemplar or exemplar.status != "emprestado":
         flash("A situação do exemplar está inconsistente. Confira o cadastro.", "error")
         return redirect(url_for("emprestimos.listar"))

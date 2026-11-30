@@ -45,15 +45,4 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!window.confirm(form.dataset.confirmReset)) event.preventDefault();
     });
   });
-
-  // Nas páginas internas, o painel abre ao entrar na área lateral e fecha ao sair.
-  const navDrawer = document.querySelector(".global-nav-drawer");
-  if (navDrawer && !navDrawer.classList.contains("dashboard-nav-pinned")) {
-    navDrawer.addEventListener("pointerenter", () => navDrawer.setAttribute("open", ""));
-    navDrawer.addEventListener("pointerleave", () => navDrawer.removeAttribute("open"));
-    navDrawer.addEventListener("focusin", () => navDrawer.setAttribute("open", ""));
-    navDrawer.addEventListener("focusout", (event) => {
-      if (!navDrawer.contains(event.relatedTarget)) navDrawer.removeAttribute("open");
-    });
-  }
 });

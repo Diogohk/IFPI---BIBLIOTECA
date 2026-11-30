@@ -46,27 +46,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Menu lateral: fecha ao sair com o ponteiro e restaura o conteúdo.
+  // Nas páginas internas, o painel abre ao entrar na área lateral e fecha ao sair.
   const navDrawer = document.querySelector(".global-nav-drawer");
   if (navDrawer && !navDrawer.classList.contains("dashboard-nav-pinned")) {
-    const closeNav = () => {
-      navDrawer.removeAttribute("open");
-      navDrawer.classList.remove("nav-focus-open");
-      document.body.classList.remove("nav-drawer-open");
-    };
-    navDrawer.addEventListener("pointerenter", () => {
-      document.body.classList.add("nav-drawer-open");
-    });
-    navDrawer.addEventListener("pointerleave", closeNav);
-    navDrawer.addEventListener("focusin", () => {
-      navDrawer.classList.add("nav-focus-open");
-      document.body.classList.add("nav-drawer-open");
-    });
+    navDrawer.addEventListener("pointerenter", () => navDrawer.setAttribute("open", ""));
+    navDrawer.addEventListener("pointerleave", () => navDrawer.removeAttribute("open"));
+    navDrawer.addEventListener("focusin", () => navDrawer.setAttribute("open", ""));
     navDrawer.addEventListener("focusout", (event) => {
-      if (!navDrawer.contains(event.relatedTarget)) {
-        navDrawer.classList.remove("nav-focus-open");
-        document.body.classList.remove("nav-drawer-open");
-      }
+      if (!navDrawer.contains(event.relatedTarget)) navDrawer.removeAttribute("open");
     });
   }
 });

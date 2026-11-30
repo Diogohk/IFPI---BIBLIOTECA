@@ -488,3 +488,38 @@ html[data-theme="dark"] .global-nav-panel{background:#1a2921;border-color:#30463
   .dashboard-nav-pinned .global-nav-panel{top:76px;bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){.global-nav-panel,.global-nav-trigger{transition:none}}
+
+
+/* Dashboard: ancora o menu à janela, não ao fluxo de rolagem da página */
+.global-nav-drawer.dashboard-nav-pinned {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  width: 290px !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  z-index: 1000;
+  align-self: start;
+}
+
+.dashboard-nav-pinned > .global-nav-panel {
+  position: fixed !important;
+  top: 88px !important;
+  bottom: 16px !important;
+  left: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 760px) {
+  .global-nav-drawer.dashboard-nav-pinned {
+    width: min(290px, calc(100vw - 38px)) !important;
+  }
+
+  .dashboard-nav-pinned > .global-nav-panel {
+    top: 76px !important;
+    bottom: 10px !important;
+  }
+}

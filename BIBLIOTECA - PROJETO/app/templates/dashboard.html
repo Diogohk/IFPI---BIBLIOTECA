@@ -3,6 +3,49 @@
 {% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/consultas.css') }}">{% endblock %}
 {% block content %}
 <div class="dashboard-layout">
+  <aside class="dashboard-sidebar" aria-label="Navegação principal">
+    <div class="sidebar-heading">
+      <span class="sidebar-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h8"/></svg></span>
+      <div><strong>Acervo</strong><span>Biblioteca IFPI</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <a class="nav-item{% if request.endpoint == 'dashboard.inicio' %} active{% endif %}" href="{{ url_for('dashboard.inicio') }}"><span class="nav-icon">⌂</span>Dashboard</a>
+      <details class="sidebar-group"{% if request.endpoint in ['cadastro.cadastrar','cadastro.listar_livros'] %} open{% endif %}>
+        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon">▤</span>Livros<svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sidebar-group-links">
+          <a class="nav-item{% if request.endpoint == 'cadastro.cadastrar' %} active{% endif %}" href="{{ url_for('cadastro.cadastrar') }}">Cadastrar livro</a>
+          <a class="nav-item{% if request.endpoint == 'cadastro.listar_livros' %} active{% endif %}" href="{{ url_for('cadastro.listar_livros') }}">Catálogo</a>
+        </div>
+      </details>
+      <details class="sidebar-group"{% if request.endpoint in ['alunos.cadastrar_aluno','alunos.listar_alunos'] %} open{% endif %}>
+        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon">♙</span>Alunos<svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sidebar-group-links">
+          <a class="nav-item{% if request.endpoint == 'alunos.cadastrar_aluno' %} active{% endif %}" href="{{ url_for('alunos.cadastrar_aluno') }}">Cadastrar aluno</a>
+          <a class="nav-item{% if request.endpoint == 'alunos.listar_alunos' %} active{% endif %}" href="{{ url_for('alunos.listar_alunos') }}">Consultar alunos</a>
+        </div>
+      </details>
+      <details class="sidebar-group"{% if request.endpoint in ['exemplares.listar_exemplares','exemplares.cadastrar_exemplar'] %} open{% endif %}>
+        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon">▣</span>Exemplares<svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="sidebar-group-links">
+          <a class="nav-item{% if request.endpoint == 'exemplares.listar_exemplares' %} active{% endif %}" href="{{ url_for('exemplares.listar_exemplares') }}">Acervo</a>
+          <a class="nav-item{% if request.endpoint == 'exemplares.cadastrar_exemplar' %} active{% endif %}" href="{{ url_for('exemplares.cadastrar_exemplar') }}">Cadastrar exemplares</a>
+        </div>
+      </details>
+      {% if session.get('funcionario_admin') %}
+      <a class="nav-item{% if request.endpoint == 'funcionarios.listar_funcionarios' %} active{% endif %}" href="{{ url_for('funcionarios.listar_funcionarios') }}"><span class="nav-icon">♧</span>Funcionários</a>
+      {% endif %}
+      <a class="nav-item{% if request.endpoint and request.endpoint.startswith('emprestimos.') %} active{% endif %}" href="{{ url_for('emprestimos.listar') }}"><span class="nav-icon">⇄</span>Empréstimos</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="sidebar-account" href="{{ url_for('funcionarios.meu_perfil') }}">
+        {% if session.get('funcionario_foto') %}<img class="sidebar-avatar" src="{{ url_for('funcionarios.foto_funcionario', filename=session.get('funcionario_foto')) }}" alt="">{% else %}<span class="sidebar-avatar sidebar-avatar-fallback">{{ session.get('funcionario_nome', 'F')[:1]|upper }}</span>{% endif %}
+        <span class="sidebar-account-copy"><strong>{{ session.get('funcionario_nome', 'Funcionário') }}</strong><small class="sidebar-profile-link">Meu perfil</small></span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="theme-toggle-icon theme-icon-moon">☾</span><span class="theme-toggle-icon theme-icon-sun">☀</span><span class="theme-toggle-label">Modo escuro</span><span class="theme-toggle-state">Desativado</span></button>
+    </div>
+    <div class="sidebar-note"><span class="note-dot"></span><span>Conhecimento que conecta.</span></div>
+  </aside>
+
 
 
   <main class="dashboard-main">

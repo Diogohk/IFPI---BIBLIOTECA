@@ -491,6 +491,25 @@ html[data-theme="dark"] .sidebar-group-links .nav-item.active{background:#263d2e
   .sidebar-group-links{padding-left:41px}
 }
 
-/* O menu lateral foi movido para a gaveta global do cabeçalho */
-.dashboard-layout{grid-template-columns:minmax(0,1fr)}
-.dashboard-sidebar{display:none}
+/* Navegação permanente exclusiva da Dashboard */
+.dashboard-layout{grid-template-columns:238px minmax(0,1fr)}
+.dashboard-sidebar{display:flex;position:relative;align-self:start}
+.dashboard-main{min-width:0}
+html[data-theme="dark"] .dashboard-sidebar{background:#1a2921;border-color:#304438}
+html[data-theme="dark"] .sidebar-heading{border-color:#304438}
+html[data-theme="dark"] .sidebar-heading strong{color:#e1ece4}
+html[data-theme="dark"] .sidebar-heading div span{color:#a6b8ab}
+html[data-theme="dark"] .sidebar-nav>.nav-item{color:#b8c9bd}
+html[data-theme="dark"] .sidebar-nav>.nav-item:hover{background:#22372a;color:#d5eadb}
+html[data-theme="dark"] .sidebar-nav>.nav-item.active{background:#263d2e;color:#b6e0c2}
+html[data-theme="dark"] .sidebar-bottom{border-color:#304438}
+html[data-theme="dark"] .sidebar-account{background:#1d3025;border-color:#3b5144}
+html[data-theme="dark"] .sidebar-account-copy strong{color:#e1ece4}
+html[data-theme="dark"] .sidebar-account-copy small{color:#a6d8b4}
+html[data-theme="dark"] .theme-toggle{background:#1d3025;border-color:#3b5144;color:#dce9df}
+html[data-theme="dark"] .theme-toggle-state{color:#a3b4a8}
+html[data-theme="dark"] .sidebar-note{border-color:#304438;color:#a3b4a8}
+@media(max-width:760px){
+  .dashboard-layout{grid-template-columns:1fr;gap:16px}
+  .dashboard-sidebar{min-height:0;position:static}
+}

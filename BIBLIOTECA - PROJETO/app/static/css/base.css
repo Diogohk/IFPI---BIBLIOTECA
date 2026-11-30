@@ -393,3 +393,69 @@ html[data-theme="dark"] .global-nav-bottom .theme-toggle-icon{color:#e2c77b}
 html[data-theme="dark"] .theme-icon-moon{display:none}
 html[data-theme="dark"] .theme-icon-sun{display:grid}
 @media(max-width:600px){.topbar{gap:8px}.global-nav-trigger{height:36px;padding:0 9px}.global-nav-panel{left:auto;right:-8px;width:min(270px,calc(100vw - 28px));max-height:72vh}.topbar-user{gap:8px}}
+
+
+/* Identidade visual compartilhada: ícones vetoriais e movimento nas páginas internas */
+.global-nav-symbol{display:grid;place-items:center;flex:0 0 20px}
+.global-nav-symbol svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle-icon{display:grid;place-items:center;width:20px;height:20px;color:#347653}
+.theme-toggle-icon svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.global-nav-trigger,.global-nav-item,.global-nav-group>summary,.global-nav-subitem,
+.global-nav-account,.global-nav-bottom .theme-toggle,.logout-button,.topbar-profile,
+button,.button,a.catalog-edit-link,.return-button{
+  transition:background-color .2s ease,color .2s ease,border-color .2s ease,
+    box-shadow .2s ease,transform .22s cubic-bezier(.2,.75,.25,1);
+}
+.global-nav-trigger:hover{transform:translateY(-1px)}
+.global-nav-item:hover,.global-nav-group>summary:hover,.global-nav-subitem:hover{transform:translateX(3px)}
+.global-nav-account:hover{transform:translateY(-2px);background:#f1f7f3}
+.global-nav-bottom .theme-toggle:hover,.logout-button:hover{transform:translateY(-1px)}
+.global-nav-group>div{animation:internal-submenu-in .22s ease both}
+.global-nav-drawer[open] .global-nav-panel{transform-origin:top left;animation:drawer-panel-in .24s cubic-bezier(.2,.75,.25,1) both}
+.page-shell:not(:has(.dashboard-layout)){animation:internal-page-in .48s cubic-bezier(.2,.75,.25,1) both}
+.form-card,.google-search-panel,.catalog-toolbar,.catalog-card,.consulta-panel,.consulta-stat,
+.exemplar-form-card,.exemplar-form-aside,.employee-form-card,.loans-stats article,
+.loans-panel,.loan-form,.profile-card,.profile-section,.dashboard-table-card{
+  transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease,border-color .2s ease;
+}
+.catalog-card:hover,.consulta-stat:hover,.loans-stats article:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(24,54,37,.09)}
+.form-card,.google-search-panel,.catalog-toolbar,.consulta-panel,.exemplar-form-card,
+.employee-form-card,.loans-panel,.loan-form{
+  animation:internal-content-in .5s cubic-bezier(.2,.75,.25,1) both;
+}
+.catalog-grid .catalog-card{animation:internal-content-in .48s cubic-bezier(.2,.75,.25,1) both}
+.catalog-grid .catalog-card:nth-child(2n){animation-delay:.07s}
+.catalog-grid .catalog-card:nth-child(3n){animation-delay:.14s}
+.consulta-table tbody tr,.loans-table tbody tr{transition:background-color .18s ease}
+button:hover,.button:hover,.return-button:hover{filter:brightness(1.04)}
+input,select,textarea{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(49,135,91,.12)}
+@keyframes drawer-panel-in{
+  from{opacity:0;transform:translateY(-8px) scale(.985)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes internal-page-in{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes internal-content-in{
+  from{opacity:0;transform:translateY(13px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes internal-submenu-in{
+  from{opacity:0;transform:translateY(-4px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .page-shell:not(:has(.dashboard-layout)),.form-card,.google-search-panel,.catalog-toolbar,
+  .catalog-card,.consulta-panel,.consulta-stat,.exemplar-form-card,.exemplar-form-aside,
+  .employee-form-card,.loans-stats article,.loans-panel,.loan-form,.global-nav-group>div{
+    animation:none!important
+  }
+  .global-nav-trigger,.global-nav-item,.global-nav-group>summary,.global-nav-subitem,
+  .global-nav-account,.global-nav-bottom .theme-toggle,.logout-button,.topbar-profile,
+  button,.button,.return-button,.catalog-card,.consulta-stat,.loans-stats article,
+  input,select,textarea,.consulta-table tbody tr,.loans-table tbody tr{
+    transition:none!important;transform:none!important
+  }
+}

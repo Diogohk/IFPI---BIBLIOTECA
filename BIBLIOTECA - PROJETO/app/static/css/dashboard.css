@@ -490,3 +490,7 @@ html[data-theme="dark"] .sidebar-group-links .nav-item.active{background:#263d2e
   .sidebar-nav{display:flex;flex-direction:column;gap:5px}
   .sidebar-group-links{padding-left:41px}
 }
+
+/* O menu lateral foi movido para a gaveta global do cabeçalho */
+.dashboard-layout{grid-template-columns:minmax(0,1fr)}
+.dashboard-sidebar{display:none}

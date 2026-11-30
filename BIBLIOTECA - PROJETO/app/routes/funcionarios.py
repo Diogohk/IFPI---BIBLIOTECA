@@ -10,6 +10,7 @@ from werkzeug.security import generate_password_hash
 from app.extensions import db
 from app.models.funcionario import Funcionario
 from app.models.emprestimo import Emprestimo
+from app.models.devolucao import Devolucao
 from app.routes.dashboard import login_obrigatorio
 
 funcionarios_bp = Blueprint("funcionarios", __name__, url_prefix="/funcionarios")
@@ -174,8 +175,9 @@ def excluir_funcionario(idfuncionario):
         flash("Não é possível excluir a própria conta enquanto estiver conectado.", "error")
     elif funcionario.is_admin and Funcionario.query.filter_by(is_admin=True).count() <= 1:
         flash("O sistema precisa manter pelo menos um administrador.", "error")
-    elif Emprestimo.query.filter_by(funcionario_idfuncionario=idfuncionario).first():
-        flash("Não é possível excluir este funcionário porque há empréstimos registrados em seu nome.", "error")
+    elif (Emprestimo.query.filter_by(funcionario_idfuncionario=idfuncionario).first()
+          or Devolucao.query.filter_by(idfuncionario=idfuncionario).first()):
+        flash("Não é possível excluir este funcionário porque há movimentações registradas em seu nome.", "error")
     else:
         foto = funcionario.foto_perfil
         db.session.delete(funcionario)

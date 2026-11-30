@@ -3,53 +3,7 @@
 {% block styles %}<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/consultas.css') }}">{% endblock %}
 {% block content %}
 <div class="dashboard-layout">
-  <aside class="dashboard-sidebar" aria-label="Navegação principal">
-    <div class="sidebar-heading"><span class="sidebar-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h8"/></svg></span><div><strong>Biblioteca IFPI</strong><span>Campus Paulistana</span></div></div>
-    <nav class="sidebar-nav">
-      <a class="nav-item{% if request.endpoint == 'dashboard.inicio' %} active{% endif %}" href="{{ url_for('dashboard.inicio') }}"{% if request.endpoint == 'dashboard.inicio' %} aria-current="page"{% endif %}><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><span>Início</span></a>
 
-      <details class="sidebar-group"{% if request.endpoint in ['cadastro.cadastrar', 'cadastro.listar_livros'] %} open{% endif %}>
-        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 4.5v15A2.5 2.5 0 0 1 6.5 17H20"/></svg></span><span>Livros</span><svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></summary>
-        <div class="sidebar-group-links">
-          <a class="nav-item{% if request.endpoint == 'cadastro.cadastrar' %} active{% endif %}" href="{{ url_for('cadastro.cadastrar') }}"{% if request.endpoint == 'cadastro.cadastrar' %} aria-current="page"{% endif %}><span>Cadastrar livro</span></a>
-          <a class="nav-item{% if request.endpoint == 'cadastro.listar_livros' %} active{% endif %}" href="{{ url_for('cadastro.listar_livros') }}"{% if request.endpoint == 'cadastro.listar_livros' %} aria-current="page"{% endif %}><span>Catálogo</span></a>
-        </div>
-      </details>
-
-      <details class="sidebar-group"{% if request.endpoint in ['alunos.cadastrar_aluno', 'alunos.listar_alunos'] %} open{% endif %}>
-        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>Alunos</span><svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></summary>
-        <div class="sidebar-group-links">
-          <a class="nav-item{% if request.endpoint == 'alunos.cadastrar_aluno' %} active{% endif %}" href="{{ url_for('alunos.cadastrar_aluno') }}"{% if request.endpoint == 'alunos.cadastrar_aluno' %} aria-current="page"{% endif %}><span>Cadastrar aluno</span></a>
-          <a class="nav-item{% if request.endpoint == 'alunos.listar_alunos' %} active{% endif %}" href="{{ url_for('alunos.listar_alunos') }}"{% if request.endpoint == 'alunos.listar_alunos' %} aria-current="page"{% endif %}><span>Consultar alunos</span></a>
-        </div>
-      </details>
-
-      <details class="sidebar-group"{% if request.endpoint in ['exemplares.listar_exemplares', 'exemplares.cadastrar_exemplar'] %} open{% endif %}>
-        <summary class="sidebar-group-toggle"><span class="sidebar-group-icon"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M12 7h4M12 11h4"/></svg></span><span>Exemplares</span><svg class="sidebar-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></summary>
-        <div class="sidebar-group-links">
-          <a class="nav-item{% if request.endpoint == 'exemplares.listar_exemplares' %} active{% endif %}" href="{{ url_for('exemplares.listar_exemplares') }}"{% if request.endpoint == 'exemplares.listar_exemplares' %} aria-current="page"{% endif %}><span>Acervo</span></a>
-          <a class="nav-item{% if request.endpoint == 'exemplares.cadastrar_exemplar' %} active{% endif %}" href="{{ url_for('exemplares.cadastrar_exemplar') }}"{% if request.endpoint == 'exemplares.cadastrar_exemplar' %} aria-current="page"{% endif %}><span>Cadastrar exemplares</span></a>
-        </div>
-      </details>
-
-      {% if session.get('funcionario_admin') %}
-      <a class="nav-item{% if request.endpoint == 'funcionarios.listar_funcionarios' %} active{% endif %}" href="{{ url_for('funcionarios.listar_funcionarios') }}"{% if request.endpoint == 'funcionarios.listar_funcionarios' %} aria-current="page"{% endif %}><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 15a5.5 5.5 0 0 1 3.5 5"/></svg></span><span>Funcionários</span></a>
-      {% endif %}
-    </nav>
-    <div class="sidebar-bottom">
-      <a class="sidebar-account" href="{{ url_for('funcionarios.meu_perfil') }}">
-        {% if session.get('funcionario_foto') %}<img class="sidebar-avatar" src="{{ url_for('funcionarios.foto_funcionario', filename=session.get('funcionario_foto')) }}" alt="Foto do perfil">{% else %}<span class="sidebar-avatar sidebar-avatar-fallback">{{ session.get('funcionario_nome', 'F')[:1]|upper }}</span>{% endif %}
-        <span class="sidebar-account-copy"><strong>{{ session.get('funcionario_nome', 'Funcionário') }}</strong><small>{{ session.get('funcionario_cargo', 'Equipe da biblioteca') }}</small><small class="sidebar-profile-link">Meu perfil</small></span>
-        <svg class="sidebar-account-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-      </a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-        <span class="theme-toggle-icon theme-icon-moon"><svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></span>
-        <span class="theme-toggle-icon theme-icon-sun"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></span>
-        <span class="theme-toggle-label">Modo escuro</span><span class="theme-toggle-state">Desativado</span>
-      </button>
-      <div class="sidebar-note"><span class="note-dot"></span><span>Sistema em desenvolvimento</span></div>
-    </div>
-  </aside>
 
   <main class="dashboard-main">
     <section class="welcome welcome-visual">

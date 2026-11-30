@@ -2,6 +2,7 @@ from datetime import date, timedelta
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import aliased
 from app.extensions import db
 from app.models.aluno import Aluno
 from app.models.devolucao import Devolucao
@@ -30,12 +31,14 @@ def listar():
         .outerjoin(Devolucao, Devolucao.idemprestimo == Emprestimo.idemprestimo)
         .filter(Devolucao.iddevolucao.is_(None))
         .order_by(Emprestimo.dataprevista.asc()).all())
-    hq = (db.session.query(Emprestimo, Aluno, Exemplar, Livro, Funcionario, Devolucao)
+    funcionario_devolucao = aliased(Funcionario)
+    hq = (db.session.query(Emprestimo, Aluno, Exemplar, Livro, Funcionario, Devolucao, funcionario_devolucao)
         .join(Aluno, Emprestimo.aluno_matricula == Aluno.matricula)
         .join(Exemplar, Emprestimo.exemplar_idexemplar == Exemplar.idexemplar)
         .join(Livro, Exemplar.idlivro == Livro.idlivro)
         .join(Funcionario, Emprestimo.funcionario_idfuncionario == Funcionario.idfuncionario)
-        .outerjoin(Devolucao, Devolucao.idemprestimo == Emprestimo.idemprestimo))
+        .outerjoin(Devolucao, Devolucao.idemprestimo == Emprestimo.idemprestimo)
+        .outerjoin(funcionario_devolucao, Devolucao.idfuncionario == funcionario_devolucao.idfuncionario))
     if inicio:
         hq = hq.filter(Emprestimo.dataemprestimo >= inicio)
     historico = hq.order_by(Emprestimo.dataemprestimo.desc()).limit(100).all()

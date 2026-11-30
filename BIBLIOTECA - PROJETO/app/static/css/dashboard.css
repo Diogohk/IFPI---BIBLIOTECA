@@ -462,3 +462,35 @@ a.action-card:hover {
 .theme-toggle-label{flex:1;font-size:11px;font-weight:750}
 .theme-toggle-state{color:#87948c;font-size:10px}
 @media(max-width:760px){.sidebar-bottom{margin-top:14px}}
+
+
+/* Navegação lateral organizada em gavetas */
+.sidebar-nav{display:flex;flex-direction:column;gap:7px}
+.sidebar-group{min-width:0;border:1px solid transparent;border-radius:10px}
+.sidebar-group[open]{padding-bottom:5px;background:#f8fbf9;border-color:#e8efea}
+.sidebar-group-toggle{min-height:44px;display:flex;align-items:center;gap:11px;padding:0 10px;border-radius:9px;color:#52625a;font-size:13px;font-weight:700;cursor:pointer;list-style:none;user-select:none}
+.sidebar-group-toggle::-webkit-details-marker{display:none}
+.sidebar-group-toggle::marker{content:""}
+.sidebar-group-toggle:hover{background:#f2f7f4;color:var(--dashboard-green-dark)}
+.sidebar-group[open]>.sidebar-group-toggle{color:var(--dashboard-green-dark)}
+.sidebar-group-icon{width:21px;height:21px;display:grid;place-items:center;color:var(--dashboard-green);flex:0 0 auto}
+.sidebar-group-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-chevron{width:16px;height:16px;margin-left:auto;fill:none;stroke:#849189;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s ease}
+.sidebar-group[open]>.sidebar-group-toggle .sidebar-chevron{transform:rotate(180deg)}
+.sidebar-group-links{display:grid;gap:3px;padding:2px 8px 5px 41px}
+.sidebar-group-links .nav-item{min-height:36px;padding:0 10px;font-size:12px;border-radius:7px}
+.sidebar-group-links .nav-item.active{background:#e6f1e9;box-shadow:inset 2px 0 var(--dashboard-green)}
+html[data-theme="dark"] .sidebar-group[open]{background:#17271e;border-color:#304438}
+html[data-theme="dark"] .sidebar-group-toggle{color:#b8c9bd}
+html[data-theme="dark"] .sidebar-group-toggle:hover{background:#22372a;color:#d5eadb}
+html[data-theme="dark"] .sidebar-group[open]>.sidebar-group-toggle{color:#b6e0c2}
+html[data-theme="dark"] .sidebar-chevron{stroke:#9bad9f}
+html[data-theme="dark"] .sidebar-group-links .nav-item.active{background:#263d2e;color:#b6e0c2}
+@media(max-width:760px){
+  .sidebar-nav{display:flex;flex-direction:column;gap:5px}
+  .sidebar-group-links{padding-left:41px}
+}
+
+/* O menu lateral foi movido para a gaveta global do cabeçalho */
+.dashboard-layout{grid-template-columns:minmax(0,1fr)}
+.dashboard-sidebar{display:none}

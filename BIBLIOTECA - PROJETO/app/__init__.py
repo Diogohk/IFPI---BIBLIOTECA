@@ -23,6 +23,7 @@ def create_app():
     from app.routes.alunos import alunos_bp
     from app.routes.exemplares import exemplares_bp
     from app.routes.funcionarios import funcionarios_bp
+    from app.routes.emprestimos import emprestimos_bp
 
     app.register_blueprint(login_bp)
     app.register_blueprint(dashboard_bp)
@@ -30,6 +31,7 @@ def create_app():
     app.register_blueprint(alunos_bp)
     app.register_blueprint(exemplares_bp)
     app.register_blueprint(funcionarios_bp)
+    app.register_blueprint(emprestimos_bp)
 
     with app.app_context():
         db.create_all()

@@ -91,6 +91,8 @@ def cadastrar_funcionario():
             flash("Preencha todos os campos obrigatórios.", "error")
         elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
             flash("O nome deve conter apenas letras e espaços.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", cargo):
+            flash("O cargo deve conter apenas letras e espaços.", "error")
         elif len(matricula) > 20 or len(nome) > 150 or len(cargo) > 80:
             flash("Confira os limites de caracteres dos campos.", "error")
         elif Funcionario.query.filter_by(matricula=matricula).first():
@@ -139,6 +141,8 @@ def editar_funcionario(idfuncionario):
             flash("Preencha matrícula, nome e cargo.", "error")
         elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
             flash("O nome deve conter apenas letras e espaços.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", cargo):
+            flash("O cargo deve conter apenas letras e espaços.", "error")
         elif len(matricula) > 20 or len(nome) > 150 or len(cargo) > 80:
             flash("Confira os limites de caracteres dos campos.", "error")
         elif duplicado:
@@ -201,6 +205,10 @@ def meu_perfil():
         cargo = request.form.get("cargo", "").strip()
         if not nome or not cargo or len(nome) > 150 or len(cargo) > 80:
             flash("Informe nome e cargo dentro dos limites permitidos.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
+            flash("O nome deve conter apenas letras e espaços.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", cargo):
+            flash("O cargo deve conter apenas letras e espaços.", "error")
         else:
             foto_antiga = funcionario.foto_perfil
             foto, erro_foto = salvar_foto(request.files.get("foto"), foto_antiga)

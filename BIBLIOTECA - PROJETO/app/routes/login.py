@@ -1,3 +1,4 @@
+import re
 import secrets
 
 from flask import (
@@ -59,6 +60,8 @@ def cadastrar():
             flash("Preencha todos os campos obrigatórios.", "error")
         elif len(matricula) > 20 or len(nome) > 150 or len(cargo) > 80:
             flash("Confira os limites de caracteres dos campos.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
+            flash("O nome deve conter apenas letras e espaços.", "error")
         elif Funcionario.query.filter_by(matricula=matricula).first():
             flash("Já existe um funcionário com essa matrícula.", "error")
         elif len(senha) < 8:

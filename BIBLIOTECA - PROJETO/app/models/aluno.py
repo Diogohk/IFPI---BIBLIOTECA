@@ -8,3 +8,5 @@ class Aluno(db.Model):
     nome = db.Column(db.String(150), nullable=False)
     email = db.Column(db.String(254), nullable=True)
     telefone = db.Column(db.String(20), nullable=True)
+    curso = db.Column(db.String(80), nullable=True)
+    serie = db.Column(db.String(20), nullable=True)

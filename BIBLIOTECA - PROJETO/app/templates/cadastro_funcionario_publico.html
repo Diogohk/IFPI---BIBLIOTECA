@@ -48,7 +48,7 @@
           </div>
           <div class="auth-field">
             <label for="cargo">Cargo ou função</label>
-            <input id="cargo" name="cargo" type="text" maxlength="80" required placeholder="Ex.: Auxiliar de biblioteca">
+            <input id="cargo" name="cargo" type="text" maxlength="80" required placeholder="Ex.: Auxiliar de biblioteca" pattern="[A-Za-zÀ-ÖØ-öø-ÿ ]+" title="Digite apenas letras e espaços." oninput='this.value = this.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ ]/g, "")'>
           </div>
           <div class="auth-field">
             <label for="codigo_convite">Código de convite</label>

@@ -121,11 +121,13 @@ def cadastrar():
         isbn = request.form.get("isbn", "").strip().replace("-", "").replace(" ", "") or None
         editora = request.form.get("editora", "").strip() or None
         ano_txt = request.form.get("ano_publicacao", "").strip()
-        ano = int(ano_txt) if ano_txt.isdigit() else None
+        ano = int(ano_txt) if ano_txt.isascii() and ano_txt.isdecimal() else None
         capa_url = capa_google_valida(request.form.get("capa_url", "").strip())
 
         if not titulo or not autor or not isbn:
             flash("Preencha título, autor e ISBN.", "error")
+        elif len(titulo) > 255 or len(autor) > 150 or (editora and len(editora) > 120):
+            flash("Título deve ter até 255 caracteres, autor até 150 e editora até 120.", "error")
         elif not isbn_valido(isbn):
             flash("O ISBN informado é inválido.", "error")
         elif ano_txt and (ano is None or not 1 <= ano <= 2100):
@@ -162,13 +164,15 @@ def editar_livro(idlivro):
         isbn = request.form.get("isbn", "").strip().replace("-", "").replace(" ", "") or None
         editora = request.form.get("editora", "").strip() or None
         ano_txt = request.form.get("ano_publicacao", "").strip()
-        ano = int(ano_txt) if ano_txt.isdigit() else None
+        ano = int(ano_txt) if ano_txt.isascii() and ano_txt.isdecimal() else None
         capa_enviada = request.form.get("capa_url", "").strip()
         capa_url = capa_google_valida(capa_enviada) if capa_enviada else livro.capa_url
         duplicado = Livro.query.filter(Livro.isbn == isbn, Livro.idlivro != idlivro).first() if isbn else None
 
         if not titulo or not autor or not isbn:
             flash("Preencha título, autor e ISBN.", "error")
+        elif len(titulo) > 255 or len(autor) > 150 or (editora and len(editora) > 120):
+            flash("Título deve ter até 255 caracteres, autor até 150 e editora até 120.", "error")
         elif not isbn_valido(isbn):
             flash("O ISBN informado é inválido.", "error")
         elif ano_txt and (ano is None or not 1 <= ano <= 2100):

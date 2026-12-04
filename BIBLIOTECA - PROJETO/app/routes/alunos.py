@@ -8,14 +8,26 @@ from app.routes.dashboard import login_obrigatorio
 
 alunos_bp = Blueprint("alunos", __name__)
 
+CURSOS = (
+    "Informática p/ Internet",
+    "Agropecuária",
+    "Administração",
+    "Mineração",
+)
+SERIES = ("1º ano", "2º ano", "3º ano")
 
-def validar_dados_aluno(matricula, nome, email, telefone, matricula_atual=None):
-    if not matricula or not nome:
-        return "Preencha os campos obrigatórios: matrícula e nome."
+
+def validar_dados_aluno(matricula, nome, email, telefone, curso, serie, matricula_atual=None):
+    if not matricula or not nome or not curso or not serie:
+        return "Preencha os campos obrigatórios: matrícula, nome, curso e série."
     if len(matricula) > 20 or len(nome) > 150:
         return "Matrícula deve ter até 20 caracteres e nome até 150 caracteres."
     if not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
         return "O nome deve conter apenas letras e espaços."
+    if curso not in CURSOS:
+        return "Selecione um curso válido."
+    if serie not in SERIES:
+        return "Selecione uma série válida."
     if email and (len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)):
         return "Informe um endereço de e-mail válido com até 254 caracteres."
     if telefone and (
@@ -38,24 +50,45 @@ def cadastrar_aluno():
         nome = request.form.get("nome", "").strip()
         email = request.form.get("email", "").strip() or None
         telefone = request.form.get("telefone", "").strip() or None
+        curso = request.form.get("curso", "").strip()
+        serie = request.form.get("serie", "").strip()
 
-        erro = validar_dados_aluno(matricula, nome, email, telefone)
+        erro = validar_dados_aluno(matricula, nome, email, telefone, curso, serie)
         if erro:
             flash(erro, "error")
         else:
-            db.session.add(Aluno(matricula=matricula, nome=nome, email=email, telefone=telefone))
+            db.session.add(Aluno(
+                matricula=matricula, nome=nome, email=email, telefone=telefone,
+                curso=curso, serie=serie
+            ))
             db.session.commit()
             flash("Aluno cadastrado com sucesso!", "success")
             return redirect(url_for("alunos.cadastrar_aluno"))
 
-    return render_template("alunos.html", aluno=None)
+    return render_template("alunos.html", aluno=None, cursos=CURSOS, series=SERIES)
 
 
 @alunos_bp.route("/alunos/listar", methods=["GET"])
 @login_obrigatorio
 def listar_alunos():
-    alunos = Aluno.query.order_by(Aluno.nome.asc()).all()
-    return render_template("listar_alunos.html", alunos=alunos)
+    curso_filtro = request.args.get("curso", "").strip()
+    serie_filtro = request.args.get("serie", "").strip()
+
+    consulta = Aluno.query
+    if curso_filtro in CURSOS:
+        consulta = consulta.filter(Aluno.curso == curso_filtro)
+    else:
+        curso_filtro = ""
+    if serie_filtro in SERIES:
+        consulta = consulta.filter(Aluno.serie == serie_filtro)
+    else:
+        serie_filtro = ""
+
+    alunos = consulta.order_by(Aluno.nome.asc()).all()
+    return render_template(
+        "listar_alunos.html", alunos=alunos, cursos=CURSOS, series=SERIES,
+        curso_filtro=curso_filtro, serie_filtro=serie_filtro
+    )
 
 
 @alunos_bp.route("/alunos/<string:matricula>/editar", methods=["GET", "POST"])
@@ -66,17 +99,23 @@ def editar_aluno(matricula):
         nome = request.form.get("nome", "").strip()
         email = request.form.get("email", "").strip() or None
         telefone = request.form.get("telefone", "").strip() or None
+        curso = request.form.get("curso", "").strip()
+        serie = request.form.get("serie", "").strip()
 
-        erro = validar_dados_aluno(aluno.matricula, nome, email, telefone, matricula_atual=aluno.matricula)
+        erro = validar_dados_aluno(
+            aluno.matricula, nome, email, telefone, curso, serie,
+            matricula_atual=aluno.matricula
+        )
         if erro:
             flash(erro, "error")
         else:
             aluno.nome, aluno.email, aluno.telefone = nome, email, telefone
+            aluno.curso, aluno.serie = curso, serie
             db.session.commit()
             flash("Dados do aluno atualizados com sucesso!", "success")
             return redirect(url_for("alunos.listar_alunos"))
 
-    return render_template("alunos.html", aluno=aluno)
+    return render_template("alunos.html", aluno=aluno, cursos=CURSOS, series=SERIES)
 
 
 @alunos_bp.route("/alunos/<string:matricula>/excluir", methods=["POST"])

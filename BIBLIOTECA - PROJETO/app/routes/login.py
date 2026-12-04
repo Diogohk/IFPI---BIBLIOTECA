@@ -62,6 +62,8 @@ def cadastrar():
             flash("Confira os limites de caracteres dos campos.", "error")
         elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
             flash("O nome deve conter apenas letras e espaços.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", cargo):
+            flash("O cargo deve conter apenas letras e espaços.", "error")
         elif Funcionario.query.filter_by(matricula=matricula).first():
             flash("Já existe um funcionário com essa matrícula.", "error")
         elif len(senha) < 8:

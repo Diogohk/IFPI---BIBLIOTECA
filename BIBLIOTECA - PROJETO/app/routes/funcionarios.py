@@ -1,4 +1,5 @@
 import os
+import re
 import uuid
 from functools import wraps
 
@@ -88,6 +89,8 @@ def cadastrar_funcionario():
 
         if not matricula or not nome or not cargo or not senha:
             flash("Preencha todos os campos obrigatórios.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
+            flash("O nome deve conter apenas letras e espaços.", "error")
         elif len(matricula) > 20 or len(nome) > 150 or len(cargo) > 80:
             flash("Confira os limites de caracteres dos campos.", "error")
         elif Funcionario.query.filter_by(matricula=matricula).first():
@@ -134,6 +137,8 @@ def editar_funcionario(idfuncionario):
 
         if not matricula or not nome or not cargo:
             flash("Preencha matrícula, nome e cargo.", "error")
+        elif not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
+            flash("O nome deve conter apenas letras e espaços.", "error")
         elif len(matricula) > 20 or len(nome) > 150 or len(cargo) > 80:
             flash("Confira os limites de caracteres dos campos.", "error")
         elif duplicado:

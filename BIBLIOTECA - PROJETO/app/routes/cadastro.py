@@ -118,7 +118,8 @@ def cadastrar():
     if request.method == "POST":
         titulo = request.form.get("titulo", "").strip()
         autor = request.form.get("autor", "").strip()
-        isbn = request.form.get("isbn", "").strip().replace("-", "").replace(" ", "") or None
+        isbn_digitado = request.form.get("isbn", "").strip()
+        isbn = isbn_digitado.replace("-", "").replace(" ", "") or None
         editora = request.form.get("editora", "").strip() or None
         ano_txt = request.form.get("ano_publicacao", "").strip()
         ano = int(ano_txt) if ano_txt.isascii() and ano_txt.isdecimal() else None
@@ -128,6 +129,8 @@ def cadastrar():
             flash("Preencha título, autor e ISBN.", "error")
         elif len(titulo) > 255 or len(autor) > 150 or (editora and len(editora) > 120):
             flash("Título deve ter até 255 caracteres, autor até 150 e editora até 120.", "error")
+        elif len(isbn_digitado) > 17:
+            flash("O ISBN deve ter no máximo 17 caracteres, incluindo hífens.", "error")
         elif not isbn_valido(isbn):
             flash("O ISBN informado é inválido.", "error")
         elif ano_txt and (ano is None or not 1 <= ano <= 2100):
@@ -161,7 +164,8 @@ def editar_livro(idlivro):
     if request.method == "POST":
         titulo = request.form.get("titulo", "").strip()
         autor = request.form.get("autor", "").strip()
-        isbn = request.form.get("isbn", "").strip().replace("-", "").replace(" ", "") or None
+        isbn_digitado = request.form.get("isbn", "").strip()
+        isbn = isbn_digitado.replace("-", "").replace(" ", "") or None
         editora = request.form.get("editora", "").strip() or None
         ano_txt = request.form.get("ano_publicacao", "").strip()
         ano = int(ano_txt) if ano_txt.isascii() and ano_txt.isdecimal() else None
@@ -173,6 +177,8 @@ def editar_livro(idlivro):
             flash("Preencha título, autor e ISBN.", "error")
         elif len(titulo) > 255 or len(autor) > 150 or (editora and len(editora) > 120):
             flash("Título deve ter até 255 caracteres, autor até 150 e editora até 120.", "error")
+        elif len(isbn_digitado) > 17:
+            flash("O ISBN deve ter no máximo 17 caracteres, incluindo hífens.", "error")
         elif not isbn_valido(isbn):
             flash("O ISBN informado é inválido.", "error")
         elif ano_txt and (ano is None or not 1 <= ano <= 2100):

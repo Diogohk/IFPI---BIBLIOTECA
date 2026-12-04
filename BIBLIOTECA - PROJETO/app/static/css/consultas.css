@@ -125,3 +125,13 @@
 .exemplar-form-aside a:hover{text-decoration:underline}
 @media(max-width:760px){.exemplar-form-header{align-items:flex-start;flex-direction:column}.exemplar-form-layout{grid-template-columns:1fr}.exemplar-form-aside{order:2}}
 @media(max-width:520px){.exemplar-form-card{padding:21px 17px}.exemplar-form-actions{align-items:stretch;flex-direction:column-reverse}.exemplar-form-actions>div{display:grid;grid-template-columns:1fr 1.4fr}.exemplar-button-secondary,.exemplar-button-primary{padding:0 10px}.exemplar-form-actions>a{align-self:flex-start}}
+
+
+/* Filtros da consulta de alunos */
+.consulta-filters{display:grid;grid-template-columns:minmax(190px,1fr) minmax(150px,.7fr) auto;gap:14px;align-items:end;padding:18px 24px;border-bottom:1px solid #edf1ee;background:#fcfdfc}
+.consulta-filters .form-group{display:flex;flex-direction:column;gap:7px;margin:0;color:#53665a;font-size:.8rem;font-weight:700}
+.consulta-filters select{width:100%;min-height:43px;padding:0 12px;border:1px solid #dce6df;border-radius:9px;background:#fff;color:#263b30;font:inherit;font-size:.86rem}
+.consulta-filter-actions{display:flex;align-items:center;gap:13px;padding-bottom:1px}
+.consulta-filter-actions .consulta-primary{min-height:43px;padding:9px 16px;cursor:pointer}
+@media(max-width:760px){.consulta-filters{grid-template-columns:1fr 1fr;padding:16px}.consulta-filter-actions{grid-column:1/-1;justify-content:flex-start}}
+@media(max-width:430px){.consulta-filters{grid-template-columns:1fr}.consulta-filter-actions{grid-column:auto}}

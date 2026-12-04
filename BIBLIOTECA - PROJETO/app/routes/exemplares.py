@@ -18,6 +18,8 @@ def cadastrar_exemplar():
         livro = db.session.get(Livro, idlivro) if idlivro else None
         if not livro or not codigo or status not in STATUS_VALIDOS:
             flash("Selecione um livro e informe código e situação válidos.", "error")
+        elif len(codigo) > 30:
+            flash("O código do exemplar deve ter até 30 caracteres.", "error")
         elif Exemplar.query.filter_by(codigo=codigo).first():
             flash("Já existe um exemplar com esse código.", "error")
         else:
@@ -46,6 +48,8 @@ def editar_exemplar(idexemplar):
         duplicado = Exemplar.query.filter(Exemplar.codigo == codigo, Exemplar.idexemplar != idexemplar).first()
         if not livro or not codigo or status not in STATUS_VALIDOS:
             flash("Selecione um livro e informe código e situação válidos.", "error")
+        elif len(codigo) > 30:
+            flash("O código do exemplar deve ter até 30 caracteres.", "error")
         elif duplicado:
             flash("Outro exemplar já utiliza esse código.", "error")
         else:

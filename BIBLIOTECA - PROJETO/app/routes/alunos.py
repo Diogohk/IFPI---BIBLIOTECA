@@ -14,6 +14,8 @@ def validar_dados_aluno(matricula, nome, email, telefone, matricula_atual=None):
         return "Preencha os campos obrigatórios: matrícula e nome."
     if len(matricula) > 20 or len(nome) > 150:
         return "Matrícula deve ter até 20 caracteres e nome até 150 caracteres."
+    if not re.fullmatch(r"[A-Za-zÀ-ÖØ-öø-ÿ ]+", nome):
+        return "O nome deve conter apenas letras e espaços."
     if email and (len(email) > 254 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email)):
         return "Informe um endereço de e-mail válido com até 254 caracteres."
     if telefone and (

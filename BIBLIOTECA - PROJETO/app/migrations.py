@@ -92,6 +92,9 @@ def aplicar_migracoes_automaticas():
     _migrar_codigo_exemplares()
 
     _adicionar_coluna_se_ausente("livros", "capa_url", "TEXT NULL")
+    _adicionar_coluna_se_ausente("alunos", "curso", "VARCHAR(80) NULL")
+    _adicionar_coluna_se_ausente("alunos", "serie", "VARCHAR(20) NULL")
+
     _adicionar_coluna_se_ausente("funcionarios", "foto_perfil", "VARCHAR(255) NULL")
     _adicionar_coluna_se_ausente(
         "funcionarios", "is_admin", "BOOLEAN NOT NULL DEFAULT 0"

@@ -135,3 +135,31 @@
 .consulta-filter-actions .consulta-primary{min-height:43px;padding:9px 16px;cursor:pointer}
 @media(max-width:760px){.consulta-filters{grid-template-columns:1fr 1fr;padding:16px}.consulta-filter-actions{grid-column:1/-1;justify-content:flex-start}}
 @media(max-width:430px){.consulta-filters{grid-template-columns:1fr}.consulta-filter-actions{grid-column:auto}}
+
+
+/* Integração dos filtros com o tema escuro */
+html[data-theme="dark"] .consulta-filters{
+  background:#192820;
+  border-bottom-color:#304438;
+}
+html[data-theme="dark"] .consulta-filters .form-group{
+  color:#cbd9cf;
+}
+html[data-theme="dark"] .consulta-filters select{
+  background-color:#142119;
+  border-color:#43594a;
+  color:#e0ebe3;
+  color-scheme:dark;
+}
+html[data-theme="dark"] .consulta-filters select:focus{
+  border-color:#70a78b;
+  outline:none;
+  box-shadow:0 0 0 3px rgba(112,167,139,.16);
+}
+html[data-theme="dark"] .consulta-filters select option{
+  background:#142119;
+  color:#e0ebe3;
+}
+html[data-theme="dark"] .consulta-filter-actions .action-link{
+  color:#a6d8b4;
+}

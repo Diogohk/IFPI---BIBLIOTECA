@@ -201,3 +201,34 @@ O projeto está em desenvolvimento. O módulo de empréstimos/devoluções e seu
 
 **Guardiões da Galáxia**  
 Instituto Federal do Piauí (IFPI) — Campus Paulistana
+
+## Preparação para hospedagem
+
+A aplicação possui um ponto de entrada WSGI em `run.py` e pode ser iniciada em produção com Gunicorn. Na plataforma de hospedagem, configure a pasta raiz do serviço como `BIBLIOTECA - PROJETO` e use:
+
+```bash
+gunicorn run:app
+```
+
+Configure as variáveis de ambiente no painel da hospedagem, sem publicar valores secretos no GitHub:
+
+- `APP_ENV=production`
+- `DEBUG=false`
+- `SECRET_KEY`: chave longa, aleatória e exclusiva da instalação.
+- `DATABASE_URL`: URL de conexão do banco MySQL externo, incluindo o driver PyMySQL. O formato aceito é `mysql+pymysql://usuario:senha@host:3306/biblioteca?charset=utf8mb4`. URLs que começam com `mysql://` também são adaptadas automaticamente.
+- `GOOGLE_BOOKS_API_KEY`, se a integração Google Books for utilizada.
+- `CADASTRO_FUNCIONARIO_CODIGO`, se o cadastro de funcionários pela tela de login for habilitado.
+- `PRAZO_EMPRESTIMO_DIAS`, conforme a regra aprovada pela biblioteca.
+
+A configuração local continua aceitando `DB_USER`, `DB_PASSWORD`, `DB_HOST` e `DB_NAME`, portanto o uso com XAMPP não muda. Em produção, a aplicação exige uma `SECRET_KEY` definida no ambiente e ativa o atributo seguro dos cookies de sessão.
+
+### Banco de dados e arquivos enviados
+
+A hospedagem da aplicação não cria automaticamente um banco MySQL. Contrate ou configure um serviço MySQL externo compatível e faça uma cópia de segurança antes de importar os dados existentes. Confirme que o serviço permite conexões a partir da hospedagem e que o usuário do banco tem apenas as permissões necessárias.
+
+As migrações automáticas continuam sendo executadas na inicialização. Faça backup antes do primeiro deploy com um banco já utilizado e confira a compatibilidade do mecanismo MySQL do provedor com as instruções de migração.
+
+As fotos de perfil são arquivos locais. Sistemas de hospedagem podem apagar arquivos gravados no disco temporário durante reinicializações ou novos deploys. Para preservar as fotos, configure `UPLOAD_FOLDER` para um disco persistente fornecido pela plataforma ou adapte o sistema para armazenamento de objetos. Não considere as fotos persistentes até essa configuração estar concluída.
+
+Esta preparação não publica o sistema nem configura um provedor específico. Antes de liberar o acesso aos funcionários, faça testes de login, permissões, cadastro, edição, exclusão, empréstimos, devoluções e persistência de dados no ambiente hospedado.
+
